@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon.in: Online Shopping India</title>
+
+  <style>
+    /* ===== 1. BASIC RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      background-color: #e3e6e6;
+      color: #0f1111;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    /* ===== 2. TOP NAVIGATION BAR (Flexbox) ===== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #131921;
+      color: white;
+      padding: 8px 14px;
+    }
+
+    /* Every clickable item in the dark bars gets the same white outline on hover */
+    .top-bar a,
+    .menu-bar a {
+      padding: 8px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      transition: border-color 0.2s;
+    }
+
+    .top-bar a:hover,
+    .menu-bar a:hover,
+    .top-bar a:focus,
+    .menu-bar a:focus {
+      border-color: white;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #ff9900;
+      font-size: 14px;
+    }
+
+    .small-text {
+      display: block;
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    .bold-text {
+      font-weight: bold;
+    }
+
+    /* Search box: dropdown + input + button sit in one row */
+    .search-box {
+      display: flex;
+      flex: 1;              /* takes all the free space in the bar */
+    }
+
+    .search-box select {
+      width: 55px;
+      background-color: #e6e6e6;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      padding: 0 4px;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      font-size: 15px;
+    }
+
+    .search-box button {
+      background-color: #febd69;
+      border: none;
+      border-radius: 0 4px 4px 0;
+      padding: 0 16px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .search-box button:hover {
+      background-color: #f3a847;
+    }
+
+    .search-box button:active {
+      background-color: #e29a38;
+    }
+
+    /* ===== 3. SECOND MENU BAR ===== */
+    .menu-bar {
+      display: flex;
+      gap: 6px;
+      background-color: #232f3e;
+      color: white;
+      padding: 4px 14px;
+      overflow-x: auto;     /* lets the menu scroll sideways on small screens */
+      white-space: nowrap;
+    }
+
+    /* ===== 4. HERO BANNER ===== */
+    .hero {
+      position: relative;   /* so the fade can sit on top of the banner */
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .hero img {
+      height: 300px;
+      object-fit: cover;
+    }
+
+    /* A gradient that fades the banner into the page background */
+    .hero-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(transparent, #e3e6e6);
+    }
+
+    /* ===== 5. CARD GRID (CSS Grid: 4 columns) ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 20px;
+      max-width: 1500px;
+      margin: -170px auto 0;   /* negative margin pulls the cards up over the banner */
+      padding: 0 20px 20px;
+      position: relative;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 21px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #565959;
+    }
+
+    /* Four small pictures inside one card (2 x 2 grid) */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-grid img {
+      height: 100px;
+      object-fit: cover;
+    }
+
+    .mini-grid p {
+      margin-top: 4px;
+    }
+
+    .big-image {
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #007185;
+      transition: color 0.2s;
+    }
+
+    .card-link:hover {
+      color: #c7511f;
+      text-decoration: underline;
+    }
+
+    .yellow-button {
+      display: block;
+      background-color: #ffd814;
+      border-radius: 20px;
+      text-align: center;
+      padding: 9px;
+      margin-bottom: 12px;
+      transition: background-color 0.2s;
+    }
+
+    .yellow-button:hover {
+      background-color: #f7ca00;
+    }
+
+    .yellow-button:active {
+      background-color: #e8b800;
+    }
+
+    /* ===== 6. PRODUCT ROWS (Flexbox) ===== */
+    .product-row {
+      background-color: white;
+      max-width: 1460px;
+      margin: 0 auto 20px;
+      padding: 20px;
+    }
+
+    .product-row h2 {
+      font-size: 21px;
+      margin-bottom: 14px;
+    }
+
+    .row-items {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+    }
+
+    .row-items a {
+      flex: 0 0 170px;       /* each item keeps a fixed width of 170px */
+      transition: transform 0.2s;
+    }
+
+    .row-items a:hover {
+      transform: translateY(-4px);
+    }
+
+    .row-items img {
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .row-items p {
+      margin-top: 6px;
+      color: #007185;
+    }
+
+    /* ===== 7. FOOTER ===== */
+    .back-to-top {
+      display: block;
+      background-color: #37475a;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      transition: background-color 0.2s;
+    }
+
+    .back-to-top:hover {
+      background-color: #485769;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 30px;
+      background-color: #232f3e;
+      color: white;
+      padding: 40px 10%;
+    }
+
+    .footer-links h3 {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #ddd;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      background-color: #131921;
+      color: #ddd;
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+    }
+
+    .footer-bottom a {
+      margin: 0 8px;
+    }
+
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== 8. RESPONSIVE: TABLET ===== */
+    @media (max-width: 1000px) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-links {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ===== 9. RESPONSIVE: MOBILE ===== */
+    @media (max-width: 600px) {
+      .top-bar {
+        flex-wrap: wrap;           /* lets items move to a new line */
+      }
+
+      .search-box {
+        order: 3;                  /* moves the search box below the logo and cart */
+        flex: 0 0 100%;
+      }
+
+      .deliver,
+      .language,
+      .returns {
+        display: none;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        margin-top: -120px;
+      }
+
+      .footer-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- ===== TOP NAVIGATION ===== -->
+  <header>
+    <nav class="top-bar">
+      <a href="#" class="logo">amazon<span>.in</span></a>
+
+      <a href="#" class="deliver">
+        <span class="small-text">Delivering to Punjab 140401</span>
+        <span class="bold-text">Update location</span>
+      </a>
+
+      <form class="search-box" action="#">
+        <select aria-label="Search category">
+          <option>All</option>
+          <option>Electronics</option>
+          <option>Books</option>
+        </select>
+        <input type="text" placeholder="Search Amazon.in">
+        <button type="submit">Search</button>
+      </form>
+
+      <a href="#" class="language bold-text">EN</a>
+
+      <a href="#">
+        <span class="small-text">Hello, sign in</span>
+        <span class="bold-text">Account &amp; Lists</span>
+      </a>
+
+      <a href="#" class="returns">
+        <span class="small-text">Returns</span>
+        <span class="bold-text">&amp; Orders</span>
+      </a>
+
+      <a href="#" class="bold-text">Cart</a>
+    </nav>
+
+    <!-- Second menu bar -->
+    <nav class="menu-bar">
+      <a href="#" class="bold-text">All</a>
+      <a href="#">Fresh</a>
+      <a href="#">MX Player</a>
+      <a href="#">Sell</a>
+      <a href="#">Bestsellers</a>
+      <a href="#">Today's Deals</a>
+      <a href="#">Mobiles</a>
+      <a href="#">Customer Service</a>
+      <a href="#">Prime</a>
+      <a href="#">Electronics</a>
+      <a href="#">Fashion</a>
+      <a href="#">New Releases</a>
+      <a href="#">Home &amp; Kitchen</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO BANNER ===== -->
+    <section class="hero">
+      <img src="https://picsum.photos/seed/amazonhero/1500/300" alt="Sale banner">
+      <div class="hero-fade"></div>
+    </section>
+
+    <!-- ===== CARD GRID ===== -->
+    <section class="cards">
+
+      <article class="card">
+        <h2>Up to 60% off | Appliances</h2>
+        <div class="mini-grid">
+          <a href="#"><img src="https://picsum.photos/seed/ac/200/200" alt="Air conditioners"><p>Air conditioners</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/fridge/200/200" alt="Refrigerators"><p>Refrigerators</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/microwave/200/200" alt="Microwaves"><p>Microwaves</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/washer/200/200" alt="Washing machines"><p>Washing machines</p></a>
+        </div>
+        <a href="#" class="card-link">See all offers</a>
+      </article>
+
+      <article class="card">
+        <h2>Starting ₹199 | Home essentials</h2>
+        <div class="mini-grid">
+          <a href="#"><img src="https://picsum.photos/seed/cookware/200/200" alt="Cookware"><p>Cookware</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/storage/200/200" alt="Storage"><p>Storage</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/decor/200/200" alt="Home decor"><p>Home decor</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/bedsheet/200/200" alt="Bedsheets"><p>Bedsheets</p></a>
+        </div>
+        <a href="#" class="card-link">Explore more</a>
+      </article>
+
+      <article class="card">
+        <h2>Sign in for your best experience</h2>
+        <a href="#" class="yellow-button">Sign in securely</a>
+        <img class="big-image" src="https://picsum.photos/seed/signin/400/260" alt="Shopping offers">
+      </article>
+
+      <article class="card">
+        <h2>Up to 70% off | Fashion</h2>
+        <img class="big-image" src="https://picsum.photos/seed/fashion/400/260" alt="Fashion">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a href="#" class="card-link">See more</a>
+      </article>
+
+      <article class="card">
+        <h2>Revamp your home in style</h2>
+        <div class="mini-grid">
+          <a href="#"><img src="https://picsum.photos/seed/cushion/200/200" alt="Cushion covers"><p>Cushion covers</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/lights/200/200" alt="Figurines"><p>Figurines</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/curtain/200/200" alt="Home storage"><p>Home storage</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/lamp/200/200" alt="Lighting"><p>Lighting</p></a>
+        </div>
+        <a href="#" class="card-link">Explore all</a>
+      </article>
+
+      <article class="card">
+        <h2>Starting ₹149 | Headphones</h2>
+        <img class="big-image" src="https://picsum.photos/seed/headphones/400/260" alt="Headphones">
+        <a href="#" class="card-link">See all offers</a>
+      </article>
+
+      <article class="card">
+        <h2>Automotive essentials</h2>
+        <div class="mini-grid">
+          <a href="#"><img src="https://picsum.photos/seed/cleaning/200/200" alt="Cleaning accessories"><p>Cleaning</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/helmet/200/200" alt="Helmets"><p>Helmets</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/vacuum/200/200" alt="Vacuum cleaners"><p>Vacuum</p></a>
+          <a href="#"><img src="https://picsum.photos/seed/lightcar/200/200" alt="Car lights"><p>Lights</p></a>
+        </div>
+        <a href="#" class="card-link">See more</a>
+      </article>
+
+      <article class="card">
+        <h2>Beauty picks</h2>
+        <img class="big-image" src="https://picsum.photos/seed/beauty/400/260" alt="Beauty products">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a href="#" class="card-link">Shop now</a>
+      </article>
+
+    </section>
+
+    <!-- ===== PRODUCT ROW ===== -->
+    <section class="product-row">
+      <h2>Best Sellers in Electronics</h2>
+      <div class="row-items">
+        <a href="#"><img src="https://picsum.photos/seed/p1/170/170" alt="Product 1"><p>Product name</p></a>
+        <a href="#"><img src="https://picsum.photos/seed/p2/170/170" alt="Product 2"><p>Product name</p></a>
+        <a href="#"><img src="https://picsum.photos/seed/p3/170/170" alt="Product 3"><p>Product name</p></a>
+        <a href="#"><img src="https://picsum.photos/seed/p4/170/170" alt="Product 4"><p>Product name</p></a>
+        <a href="#"><img src="https://picsum.photos/seed/p5/170/170" alt="Product 5"><p>Product name</p></a>
+        <a href="#"><img src="https://picsum.photos/seed/p6/170/170" alt="Product 6"><p>Product name</p></a>
+        <a href="#"><img src="https://picsum.photos/seed/p7/170/170" alt="Product 7"><p>Product name</p></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <a href="#top" class="back-to-top">Back to top</a>
+
+    <div class="footer-links">
+      <div>
+        <h3>Get to Know Us</h3>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Releases</a>
+        <a href="#">Amazon Science</a>
+      </div>
+      <div>
+        <h3>Connect with Us</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+      <div>
+        <h3>Make Money with Us</h3>
+        <a href="#">Sell on Amazon</a>
+        <a href="#">Become an Affiliate</a>
+        <a href="#">Advertise Your Products</a>
+      </div>
+      <div>
+        <h3>Let Us Help You</h3>
+        <a href="#">Your Account</a>
+        <a href="#">Returns Centre</a>
+        <a href="#">Help</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        <a href="#">Conditions of Use &amp; Sale</a>
+        <a href="#">Privacy Notice</a>
+        <a href="#">Interest-Based Ads</a>
+      </p>
+      <p>© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+    </div>
+  </footer>
+
+</body>
+</html>
